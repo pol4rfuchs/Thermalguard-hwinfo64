@@ -23,7 +23,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Extract $ScriptVersion from the script
         id: script_version
@@ -73,7 +73,7 @@ jobs:
 
       - name: Open pull request with the fix
         if: steps.diff.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8
         with:
           commit-message: "docs: sync README version to v${{ steps.script_version.outputs.version }}"
           title: "docs: sync README version to v${{ steps.script_version.outputs.version }}"
